@@ -63,7 +63,7 @@ public class StorageService {
                         " общественных помещений и различных зон пребывания человека[1].",UUID.randomUUID()));
     }
 
-    //Данный Map нужно создавать в конструкторе класса StorageService.
+    //Данный Map нужно создавать в конструкторе класса StorageService
     public StorageService(Collection<Product> productList,Collection<Article> articleList) {
         this.productContainer = productList.stream().collect(Collectors.toMap(Product::getId, product -> product));
         this.articleContainer = articleList.stream().collect(Collectors.toMap(Article::getId, article -> article));
