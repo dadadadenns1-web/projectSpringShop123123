@@ -13,7 +13,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-//Добавьте над классом StorageService аннотацию @Service, чтобы Spring мог зарегистрировать его как управляемый объект и предоставлять этот класс другим классам.
+//Добавьте над классом StorageService аннотацию @Service, чтобы Spring мог зарегистрировать его как управляемый объект и предоставлять этот класс другим классам
 @Service
 public class StorageService {
 
