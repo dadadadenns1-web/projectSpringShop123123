@@ -45,7 +45,7 @@ public final class Article implements Searchable {
     }
 
     @Override @JsonIgnore
-    public String getContent() {
+    public String getContentType() {
         return "ARTICLE";
     }
 

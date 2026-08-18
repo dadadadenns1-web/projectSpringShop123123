@@ -22,8 +22,9 @@ public class SearchService {
     //Он должен принимать строку для поиска и возвращать коллекцию объектов SearchResult
     //Для написания метода воспользуйтесь Stream API. Сортировать результаты и дополнительно обрабатывать пока не надо.
     public Collection<SearchResult> search (String searchString){
+        String lowerCaseSearchString = searchString.toLowerCase(); //преобразование в lowerCase вне потока, на случай если джава каждый раз приводит к lowerCase в потоке.
         return storageService.getAllStorageSearchables().stream().
-                filter(x -> x.getSearchTerm().toLowerCase().contains(searchString.toLowerCase()))//поиск на совпадении
+                filter(x -> x.getSearchTerm().toLowerCase().contains(lowerCaseSearchString))//поиск на совпадении
                 .map(SearchResult::fromSearchable)
                 .collect(Collectors.toList());
     }

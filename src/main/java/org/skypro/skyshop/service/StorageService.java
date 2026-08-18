@@ -26,7 +26,7 @@ public class StorageService {
     //В конструкторе сервиса заполните эти мапы тестовыми данными из метода main нашего предыдущего проекта
     //Для этого лучше всего сделать отдельный приватный метод и вызывать его в конструкторе
     //теперь нужно добавлять всем объектам идентификаторы. Это можно сделать с помощью метода UUID.randomUUID().
-    private static List<Product> testProductList() {
+    private static List<Product> getTestProductList() {
         return List.of(new DiscountedProduct("Диван", 10000, 20,UUID.randomUUID()),
                 new SimpleProduct("Кресло", 5000, UUID.randomUUID()),
                 new DiscountedProduct("Стол", 8000, 50,UUID.randomUUID()),
@@ -37,7 +37,7 @@ public class StorageService {
                 new SimpleProduct("Авто", 500_000, UUID.randomUUID()),
                 new SimpleProduct("Баян", 50_000, UUID.randomUUID()));
     }
-    private static List<Article> testArticleList() {
+    private static List<Article> getTestArticleList() {
         return List.of(new Article("Твердотельный накопитель", "Твердотельный накопитель (англ. solid-state drive, SSD)" +
                         " — компьютерное энергонезависимое не механическое запоминающее устройство на основе микросхем памяти," +
                         " альтернатива жёстким дискам (HDD). Наиболее распространённый вид твердотельных накопителей использует" +
@@ -63,14 +63,14 @@ public class StorageService {
                         " общественных помещений и различных зон пребывания человека[1].",UUID.randomUUID()));
     }
 
-    //Данный Map нужно создавать в конструкторе класса StorageService.
+    //Данный Map нужно создавать в конструкторе класса StorageService
     public StorageService(Collection<Product> productList,Collection<Article> articleList) {
         this.productContainer = productList.stream().collect(Collectors.toMap(Product::getId, product -> product));
         this.articleContainer = articleList.stream().collect(Collectors.toMap(Article::getId, article -> article));
     }
     //тестовый конструктор
     public StorageService(){
-        this(testProductList(),testArticleList());
+        this(getTestProductList(), getTestArticleList());
     }
 
     //Напишите два метода:

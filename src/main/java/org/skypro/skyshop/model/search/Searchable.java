@@ -7,12 +7,12 @@ public interface Searchable {
 
     String getSearchTerm();
 
-    String getContent();
+    String getContentType();
 
     String getName();
 
     default void printStringRepresentation() {
-        System.out.println(getName() + " - " + getContent());
+        System.out.println(getName() + " - " + getContentType());
     }
 
     //В интерфейс Searchable добавьте метод getId(), который возвращает UUID(java.util.UUID)//.

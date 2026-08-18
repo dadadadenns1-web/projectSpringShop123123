@@ -19,7 +19,7 @@ public class SearchResult {
     //Для простоты создания SearchResult из интерфейса Searchable напишите публичный статический метод fromSearchable внутри класса SearchResult.
     //статический фабричный метод
     public static SearchResult fromSearchable(Searchable searchable){
-        return new SearchResult(searchable.getName(),searchable.getContent(),searchable.getId());
+        return new SearchResult(searchable.getName(),searchable.getContentType(),searchable.getId());
     }
 
     //геттеры чтобы видел результат поиска
