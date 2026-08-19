@@ -1,4 +1,3 @@
-//Создайте класс StorageService в пакете service
 package org.skypro.skyshop.service;
 
 import org.skypro.skyshop.model.article.Article;
@@ -13,19 +12,12 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-//Добавьте над классом StorageService аннотацию @Service, чтобы Spring мог зарегистрировать его как управляемый объект и предоставлять этот класс другим классам
 @Service
 public class StorageService {
 
-    //Этот класс должен содержать в себе две private final:
-    //Map<UUID, Product> — хранилище продуктов,
     private final Map<UUID, Product> productContainer;
-    //Map<UUID,Article> — хранилище статей.
     private final Map<UUID, Article> articleContainer;
 
-    //В конструкторе сервиса заполните эти мапы тестовыми данными из метода main нашего предыдущего проекта
-    //Для этого лучше всего сделать отдельный приватный метод и вызывать его в конструкторе
-    //теперь нужно добавлять всем объектам идентификаторы. Это можно сделать с помощью метода UUID.randomUUID().
     private static List<Product> getTestProductList() {
         return List.of(new DiscountedProduct("Диван", 10000, 20,UUID.randomUUID()),
                 new SimpleProduct("Кресло", 5000, UUID.randomUUID()),
@@ -63,30 +55,31 @@ public class StorageService {
                         " общественных помещений и различных зон пребывания человека[1].",UUID.randomUUID()));
     }
 
-    //Данный Map нужно создавать в конструкторе класса StorageService
     public StorageService(Collection<Product> productList,Collection<Article> articleList) {
         this.productContainer = productList.stream().collect(Collectors.toMap(Product::getId, product -> product));
         this.articleContainer = articleList.stream().collect(Collectors.toMap(Article::getId, article -> article));
     }
-    //тестовый конструктор
+
     public StorageService(){
         this(getTestProductList(), getTestArticleList());
     }
 
-    //Напишите два метода:
-    //возвращающий коллекцию всех продуктов.
+
     public Map<UUID, Product> getProductContainer() {
         return productContainer;
     }
-    //возвращающий коллекцию всех статей,
     public Map<UUID, Article> getArticleContainer() {
         return articleContainer;
     }
 
-    //Сделайте так, чтобы сервис хранения (StorageService) умел возвращать нам коллекцию объектов типа Searchable, по которой мы сможем искать в SearchService
-    //возвращает коллекцию Searchable путем объединения всех статей и всех продуктов в одну коллекцию внутри метода.
+    // допишите метод в StorageService, который получает продукт по id и возвращает Optional<Product>.
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(this.getProductContainer().get(id));
+    }
+
+
     public Collection<Searchable> getAllStorageSearchables(){
-        return Stream.of(getProductContainer().values(),getArticleContainer().values()).flatMap(Collection::stream).map(x -> (Searchable)x).toList();
+        return Stream.of(this.getProductContainer().values(),this.getArticleContainer().values()).flatMap(Collection::stream).map(x -> (Searchable)x).toList();
     }
 }
 
