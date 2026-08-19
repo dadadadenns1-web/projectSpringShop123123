@@ -1,4 +1,3 @@
-//Класс статьи Article - в пакет model.article
 package org.skypro.skyshop.model.article;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -9,13 +8,10 @@ import java.util.UUID;
 
 public final class Article implements Searchable {
 
-    //Завести private final - поле с типом UUID, которое называется id.
     private final UUID id;
     private final String title;
     private final String text;
 
-    //Сами поля id нужно принимать в конструкторе,
-    //модифицируя его и добавив поле id в список параметров конструктора.
     public Article(String title, String text, UUID id) {
         if (title == null || text == null) {
             throw new IllegalArgumentException("Заголовок или текст не может быть null");
@@ -38,14 +34,13 @@ public final class Article implements Searchable {
         return title + "\n" + text;
     }
 
-    //добавьте аннотацию @JsonIgnore над методами геттерами getSearchTerm и getContentType в классах Product и Article соответственно.
     @Override @JsonIgnore
     public String getSearchTerm() {
         return toString();
     }
 
     @Override @JsonIgnore
-    public String getContent() {
+    public String getContentType() {
         return "ARTICLE";
     }
 
@@ -68,7 +63,6 @@ public final class Article implements Searchable {
         return getName().toLowerCase().hashCode();
     }
 
-    //Добавить геттер для этого поля. После добавления геттера эти классы начнут реализовывать интерфейс Searchable.
     @Override
     public UUID getId() {
         return id;
