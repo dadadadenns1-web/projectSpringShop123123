@@ -72,7 +72,6 @@ public class StorageService {
         return articleContainer;
     }
 
-    // допишите метод в StorageService, который получает продукт по id и возвращает Optional<Product>.
     public Optional<Product> getProductById(UUID id) {
         return Optional.ofNullable(this.getProductContainer().get(id));
     }

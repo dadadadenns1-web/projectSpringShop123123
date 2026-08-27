@@ -40,17 +40,13 @@ public class ShopController{
         return searchService.search(pattern);
     }
 
-    //В контроллер вам нужно добавить два метода.
-    //Метод добавления продукта в корзину — @GetMapping(”/basket/{id}”)
     @GetMapping("/basket/{id}")
     public String addProduct(@PathVariable("id") UUID id){
 
-        basketService.putProductIntoBasketById(id);//Если не добавится, то выбросится illegal argument exception
-        //Этот метод должен возвращать строку вида “*Продукт успешно добавлен*”.
+        basketService.putProductIntoBasketById(id);//Может выброситься NoSuchProductException
         return "*Продукт успешно добавлен*";
     }
     //Метод отображения корзины.
-    //@GetMapping("/basket") public UserBasket getUserBasket()
     @GetMapping("/basket") public UserBasket getUserBasket(){
         return basketService.getUserBasket();
     }
