@@ -25,7 +25,6 @@ public class StorageService {
                 new FixPriceProduct("Табурет",UUID.randomUUID()),
                 new SimpleProduct("Матрас", 15000, UUID.randomUUID()),
                 new SimpleProduct("Подушка", 3000, UUID.randomUUID()),
-                new SimpleProduct("Подушка", 3000, UUID.randomUUID()),
                 new SimpleProduct("Авто", 500_000, UUID.randomUUID()),
                 new SimpleProduct("Баян", 50_000, UUID.randomUUID()));
     }
