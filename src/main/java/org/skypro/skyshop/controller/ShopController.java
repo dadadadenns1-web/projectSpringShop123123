@@ -1,30 +1,31 @@
-// создайте класс контроллера ShopController в пакете controller
 package org.skypro.skyshop.controller;
 
 import org.skypro.skyshop.model.article.Article;
+import org.skypro.skyshop.model.basket.UserBasket;
 import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.search.SearchResult;
+import org.skypro.skyshop.service.BasketService;
 import org.skypro.skyshop.service.SearchService;
 import org.skypro.skyshop.service.StorageService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collection;
+import java.util.UUID;
 
-//Чтобы контроллер корректно работал и возвращал JSON-ответы, обязательно пометьте его аннотацией @RestController.
-// Без неё ваш контроллер не будет обрабатываться как REST, и браузер не получит нужные данные.
 @RestController
 public class ShopController{
     private final StorageService storageService;
     private final SearchService searchService;
+    private final BasketService basketService;
 
-    //Этот класс должен обращаться к сервису StorageService и получать продукты и статьи.
-    public ShopController(StorageService storageService, SearchService searchService){
+    public ShopController(StorageService storageService, SearchService searchService, BasketService basketService){
         this.storageService = storageService;
         this.searchService = searchService;
+        this.basketService = basketService;
     }
 
-    //Создадим два метода, которые должны возвращать соответственно все продукты или все статьи, доступные в StorageService.
     @GetMapping("/products")
     public Collection<Product> getAllProducts() {
         return storageService.getProductContainer().values();
@@ -34,11 +35,20 @@ public class ShopController{
         return storageService.getArticleContainer().values();
     }
 
-    //Добавьте новый метод в контроллер. Это должен быть @GET-метод с путем /search.
-    // Он должен принимать аргумент pattern, который будет той самой строкой поиска. Метод должен возвращать коллекцию объектов SearchResult.
     @GetMapping("/search")
     public Collection<SearchResult> getSearchResults(String pattern) {
         return searchService.search(pattern);
+    }
+
+    @GetMapping("/basket/{id}")
+    public String addProduct(@PathVariable("id") UUID id){
+
+        basketService.putProductIntoBasketById(id);//Может выброситься NoSuchProductException
+        return "*Продукт успешно добавлен*";
+    }
+    //Метод отображения корзины.
+    @GetMapping("/basket") public UserBasket getUserBasket(){
+        return basketService.getUserBasket();
     }
 
 }
